@@ -3,32 +3,124 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - App</title>
+    <title>Home - App de Serviços</title>
     <link rel="stylesheet" href="css/global.css">
-    <link rel="stylesheet" href="css/home.css">
     <style>
-        .home-header {
-            background-color: var(--primary-yellow);
-            height: 220px;
-            border-bottom-left-radius: 50% 20%;
-            border-bottom-right-radius: 50% 20%;
+        /* --- ESTILOS DE CORREÇÃO E ALINHAMENTO DO APP --- */
+        :root {
+            --primary-yellow: #f1c40f;
+            --text-dark: #2c3e50;
+            --text-muted: #7f8c8d;
+        }
+        
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+        }
+
+        body {
+            background-color: #e2e8f0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+        }
+
+        /* Moldura do Celular */
+        .phone-container {
+            background: #ffffff;
+            width: 100%;
+            max-width: 375px;
+            height: 812px;
+            border-radius: 30px;
+            box-shadow: 0 12px 40px rgba(0,0,0,0.15);
+            position: relative;
+            overflow: hidden;
             display: flex;
             flex-direction: column;
-            align-items: center;
-            position: relative;
-            padding-top: 15px;
+            border: 4px solid #2c3e50;
         }
-        .header-top-row {
-            width: 100%;
+
+        /* Cabeçalho Superior */
+        .home-header {
+            background-color: var(--primary-yellow);
+            height: 180px;
+            border-bottom-left-radius: 30px;
+            border-bottom-right-radius: 30px;
             display: flex;
-            justify-content: flex-end;
-            padding: 0 25px;
-            margin-bottom: 15px;
+            flex-direction: column;
+            padding: 20px;
+            justify-content: space-between;
         }
+
+        .header-top-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            width: 100%;
+        }
+
+        .header-top-row h2 {
+            font-size: 20px;
+            color: var(--text-dark);
+            font-weight: 700;
+        }
+
         .brand-logo {
             width: 42px;
             height: 42px;
             object-fit: contain;
+        }
+
+        /* --- NOVA BARRA DE PESQUISA INTEGRADA E MODERNA --- */
+        .search-wrapper {
+            position: relative;
+            width: 100%;
+            margin-bottom: 5px;
+        }
+
+        .search-wrapper input {
+            width: 100%;
+            padding: 14px 16px 14px 45px; /* Espaço na esquerda para a lupa */
+            border: none;
+            border-radius: 15px;
+            font-size: 14px;
+            background-color: #ffffff;
+            color: var(--text-dark);
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+            outline: none;
+            transition: all 0.2s ease;
+        }
+
+        .search-wrapper input:focus {
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
+            transform: translateY(-1px);
+        }
+
+        /* Ícone de Lupa dentro do Input */
+        .search-icon-inside {
+            position: absolute;
+            left: 16px;
+            top: 50%;
+            transform: translateY(-50%);
+            font-size: 16px;
+            color: #94a3b8;
+            pointer-events: none; /* Garante que clicar no ícone ainda foca no input */
+        }
+
+        /* Área do Conteúdo Central */
+        .home-content {
+            flex: 1;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: var(--text-muted);
+            font-size: 14px;
+            background-color: #f8fafc;
+            padding: 20px;
+            text-align: center;
         }
     </style>
 </head>
@@ -37,22 +129,25 @@
         
         <div class="home-header">
             <div class="header-top-row">
-                <img src="./img/1000067940-removebg-preview.png" class="brand-logo" alt="Logo">
+                <h2>Olá, Bem-vindo!</h2>
+                <img src="img/1000067940-removebg-preview.png" class="brand-logo" alt="Logo">
             </div>
 
-            <div class="search-container">
-                <input type="text" placeholder="Diga a nós qual o problema">
-                <button class="search-btn">🔍</button>
+            <div class="search-wrapper">
+                <span class="search-icon-inside">🔍</span>
+                <input type="text" placeholder="Diga-nos qual o seu problema...">
             </div>
         </div>
 
-        <div style="flex: 1;"></div>
+        <div class="home-content">
+            Use a barra inferior para navegar entre as funções do aplicativo.
+        </div>
 
         <nav class="nav-bar">
             <a href="perfil.html" class="nav-item"><div class="nav-icon">👤</div>Perfil</a>
             <a href="chat.html" class="nav-item"><div class="nav-icon">💬</div>Mensagens</a>
+            <a href="publicidade.html" class="nav-item"><div class="nav-icon">📢</div>Publicidade</a>
             <a href="pagamento.html" class="nav-item"><div class="nav-icon">R$</div>Pagamento</a>
-            <a href="#" class="nav-item"><div class="nav-icon">•••</div>Configurações</a>
         </nav>
     </div>
 </body>
